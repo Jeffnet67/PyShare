@@ -1,0 +1,150 @@
+Beleza 👍 Agora temos **dois scripts**:
+
+* `agenda_contatos.py` → aplicativo **Tkinter com GUI** e persistência em CSV.
+* `calculadora_def.py` → aplicativo **console** simples com funções matemáticas.
+
+Vou te entregar a mesma análise que fiz para a agenda, mas agora focando na calculadora, e em seguida mostro como empacotar **ambos** com PyInstaller para Linux e Windows.
+
+---
+
+# 1) Análise do `calculadora_def.py`
+
+* **Estrutura:** Define funções para cada operação (adição, subtração, multiplicação, divisão, raiz quadrada e cúbica).
+* **Validações:**
+
+  * Divisão: retorna mensagem de erro se divisor = 0.
+  * Raiz quadrada: retorna erro se número < 0.
+  * Raiz cúbica aceita negativos (usa `a ** (1/3)`).
+* **Loop principal:** Mostra menu textual no console, lê a opção (`input`) e executa a operação até que a opção "0" seja escolhida.
+* **Interface:** 100% terminal; cada operação imprime o resultado imediatamente.
+
+### Pontos fortes
+
+✔️ Estrutura clara, fácil de entender.
+✔️ Validações mínimas já presentes.
+
+### Melhorias possíveis
+
+* Adicionar tratamento de exceções (`try/except`) para entradas inválidas (quando o usuário digita texto).
+* Melhorar a raiz cúbica: `a ** (1/3)` pode dar problema em negativos (por causa de números complexos em algumas versões do Python). Melhor usar `math.copysign(abs(a) ** (1/3), a)`.
+* Permitir sair digitando `"q"` além de `"0"`.
+* Criar versão Tkinter (GUI) para combinar com o estilo do `agenda_contatos.py`.
+
+---
+
+# 2) Transcrição do código
+
+```python
+import math
+
+# Funções das operações
+def adicao(a, b):
+    return a + b
+
+def subtracao(a, b):
+    return a - b
+
+def multiplicacao(a, b):
+    return a * b
+
+def divisao(a, b):
+    if b != 0:
+        return a / b
+    else:
+        return "Erro: divisão por zero!"
+
+def raiz_quadrada(a):
+    if a >= 0:
+        return math.sqrt(a)
+    else:
+        return "Erro: número negativo!"
+
+def raiz_cubica(a):
+    # Raiz cúbica funciona com números negativos também
+    return a ** (1/3)
+
+# Programa principal
+while True:
+    print("\n=== CALCULADORA ===")
+    print("1 - Adição")
+    print("2 - Subtração")
+    print("3 - Multiplicação")
+    print("4 - Divisão")
+    print("5 - Raiz Quadrada")
+    print("6 - Raiz Cúbica")
+    print("0 - Sair")
+
+    opcao = input("Escolha a operação: ")
+
+    if opcao == "0":
+        print("Saindo...")
+        break
+
+    if opcao in ["1", "2", "3", "4"]:
+        num1 = float(input("Digite o primeiro número: "))
+        num2 = float(input("Digite o segundo número: "))
+
+        if opcao == "1":
+            print("Resultado:", adicao(num1, num2))
+        elif opcao == "2":
+            print("Resultado:", subtracao(num1, num2))
+        elif opcao == "3":
+            print("Resultado:", multiplicacao(num1, num2))
+        elif opcao == "4":
+            print("Resultado:", divisao(num1, num2))
+
+    elif opcao == "5":
+        num = float(input("Digite um número: "))
+        print("Resultado:", raiz_quadrada(num))
+
+    elif opcao == "6":
+        num = float(input("Digite um número: "))
+        print("Resultado:", raiz_cubica(num))
+
+    else:
+        print("Opção inválida!")
+```
+
+---
+
+# 3) Empacotamento com PyInstaller
+
+## Linux (Mint/Ubuntu)
+
+```bash
+pip install pyinstaller
+
+# Agenda (GUI, sem console)
+pyinstaller --onefile --windowed --name AgendaContatos agenda_contatos.py
+
+# Calculadora (console, deixa console aberto)
+pyinstaller --onefile --name Calculadora calculadora_def.py
+```
+
+* Binários finais → `dist/AgendaContatos` e `dist/Calculadora`.
+
+## Windows (PowerShell)
+
+```powershell
+pip install pyinstaller
+
+# Agenda (sem console extra)
+pyinstaller --onefile --windowed --name AgendaContatos agenda_contatos.py
+
+# Calculadora (com console, sem --windowed)
+pyinstaller --onefile --name Calculadora calculadora_def.py
+```
+
+* Saída → `dist\AgendaContatos.exe` e `dist\Calculadora.exe`.
+
+---
+
+# 4) Observação importante
+
+* **agenda\_contatos.py**: use `--windowed` para não abrir console junto.
+* **calculadora\_def.py**: **não** use `--windowed`, porque ele **precisa** do terminal para interação (`input`).
+
+---
+
+Quer que eu prepare também uma versão **Tkinter da calculadora** (igual estilo da agenda) para você ter GUI em ambos os apps e poder empacotar com `--windowed` nos dois?
+

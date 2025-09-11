@@ -1,0 +1,73 @@
+# 🔎 1) Análise do `calculadora_imc.py`
+
+* **GUI:** Tkinter (janela 450×500, não redimensionável).
+* **Funções principais:**
+
+  * `calcular_imc(peso, altura)` → cálculo simples.
+  * `classificar_imc(imc)` → retorna faixa (abaixo do peso, normal, sobrepeso, obesidade I–III).
+  * `calcular_peso_ideal(altura)` → calcula intervalo de peso ideal (18.5–24.9).
+  * `dar_dica(classificacao)` → fornece recomendações personalizadas.
+* **Execução:**
+
+  * Lê peso/altura do usuário, mostra IMC, classificação, peso ideal e dica no `Text`.
+  * Salva os cálculos no histórico (lista `historico_resultados`).
+* **Exportação:**
+
+  * `salvar_em_txt()` → salva histórico em arquivo local `historico_imc.txt`.
+  * `salvar_em_pdf()` → usa **ReportLab** (`reportlab.pdfgen.canvas`) para gerar PDF com o histórico.
+* **Interface:**
+
+  * Entradas para peso/altura.
+  * Botão **Calcular IMC**.
+  * Área de resultados.
+  * Botões para salvar como TXT e PDF.
+
+👉 Um app **educacional/saúde** simples, útil e com exportação profissional.
+
+---
+
+# 📂 2) Estrutura de projeto sugerida
+
+```
+apps/
+ ├─ calculadora_imc.py
+```
+
+---
+
+# ⚙️ 3) Empacotamento com PyInstaller
+
+### Linux (Mint/Ubuntu)
+
+Instalar dependências:
+
+```bash
+sudo apt install python3-tk
+pip install pyinstaller reportlab
+```
+
+Empacotar:
+
+```bash
+# Calculadora IMC GUI
+pyinstaller --onefile --windowed --name CalculadoraIMC apps/calculadora_imc.py
+```
+
+### Windows (PowerShell)
+
+```powershell
+pip install pyinstaller reportlab
+
+# Calculadora IMC
+pyinstaller --onefile --windowed --name CalculadoraIMC apps\calculadora_imc.py
+```
+
+---
+
+# 📝 Observações
+
+* **--windowed** → use apenas nos apps Tkinter (`agenda_contatos.py`, `calculadora_gui.py`, `calculadora_imc.py`).
+* **Console** (`calculadora_def.py`) → **não use --windowed**, senão não abre terminal para `input()`.
+* **Dependência extra:** `calculadora_imc.py` requer **reportlab** para PDF (`pip install reportlab`).
+* **Ícones:** adicione com `--icon=icone.ico` (Windows) ou `.png` (Linux).
+* **Histórico PDF:** no empacotado, ainda funcionará (usa `filedialog` para escolher caminho).

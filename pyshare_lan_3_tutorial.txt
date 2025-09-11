@@ -1,0 +1,28 @@
+Entrega feita, Family. O **código completo** com progresso em MB/GB, **taxa (MB/s)** e **ETA** para **envio** e **recebimento** já está no canvas: *“Py Share Lan – Código Completo (com Progresso, Taxa E Eta)”*.
+
+## Como rodar (SOP)
+
+1. Salve o arquivo como `pyshare_lan.py`.
+2. No **receptor**:
+
+   ```bash
+   python3 pyshare_lan.py
+   ```
+
+   Aba **Receber** → escolha a pasta destino → (opcional) defina **PIN** → **Iniciar Servidor**.
+   A UI mostra a URL (ex.: `http://SEU_IP:9843/`). No celular/PC da mesma rede, abra essa URL para enviar arquivos/pastas pelo navegador.
+3. No **remetente**:
+
+   * Aba **Enviar** → **Escanear rede** ou informe IP/porta → **Adicionar arquivos…** e/ou **Adicionar pasta… (será .zip)** → **Enviar agora**.
+
+## Observações de valor agregado
+
+* **Pastas** são zipadas incluindo a **pasta raiz**; no receptor você pode **auto-extrair** e **extrair em subpasta** (melhor organização).
+* Logs mostram, em tempo real:
+
+  * `TX` (envio): bytes totais, **velocidade instantânea**, **média** e **ETA** do lote.
+  * `RX` (recepção): bytes do arquivo atual, **velocidade média** e **ETA** até concluir o recebimento.
+* **PIN** opcional protege o endpoint; nomes sanitizados evitam *path traversal*.
+
+Quer que eu gere também um **arquivo .desktop** para aparecer no menu do Mint e um **script .deb** simples para empacotar e distribuir em laboratório?
+

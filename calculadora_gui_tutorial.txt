@@ -1,0 +1,108 @@
+Excelente 🎉 Agora temos três versões de calculadora:
+
+* `calculadora_def.py` → **console simples**
+* `agenda_contatos.py` → **app Tkinter com lista e CSV**
+* `calculadora_gui.py` → **calculadora científica GUI completa em Tkinter**
+
+---
+
+# 🔎 1) Análise do `calculadora_gui.py`
+
+* **Tecnologia:** Tkinter + ttk (com tema claro/escuro).
+* **Segurança:** não usa `eval` direto → implementa `safe_eval` com `ast` para avaliar apenas operações/constantes/funções permitidas.
+* **Funcionalidades:**
+
+  * Operações básicas (`+ - * / % // ^ **`).
+  * Funções científicas: `sin, cos, tan, sqrt, log10, ln, exp, abs`.
+  * Constantes: `π`, `e`.
+  * **Histórico reutilizável:** duplo clique insere expressão de volta.
+  * **Memória:** MC, MR, M+, M-.
+  * **Atalhos de teclado:** Enter (=), Backspace, Esc (clear), Ctrl+C / Ctrl+V.
+  * **Tema dark/light** com botão 🌙/☀️.
+  * **Interface responsiva**: botões em grade, painel de funções e histórico.
+
+👉 É uma calculadora bem próxima de apps desktop comerciais.
+
+---
+
+# 📂 2) Organização das versões
+
+Sugestão de estrutura no seu projeto:
+
+```
+apps/
+ ├─ agenda_contatos.py
+ ├─ calculadora_def.py
+ └─ calculadora_gui.py
+```
+
+---
+
+# ⚙️ 3) Como empacotar com PyInstaller
+
+## 🐧 Linux Mint / Ubuntu
+
+Instalar:
+
+```bash
+pip install pyinstaller
+```
+
+Empacotar:
+
+* Agenda (GUI, sem console):
+
+```bash
+pyinstaller --onefile --windowed --name AgendaContatos apps/agenda_contatos.py
+```
+
+* Calculadora console:
+
+```bash
+pyinstaller --onefile --name CalculadoraConsole apps/calculadora_def.py
+```
+
+* Calculadora GUI (Tkinter científica):
+
+```bash
+pyinstaller --onefile --windowed --name CalculadoraGUI apps/calculadora_gui.py
+```
+
+Resultado: executáveis em `dist/`.
+
+---
+
+## 🪟 Windows (PowerShell)
+
+Instalar:
+
+```powershell
+pip install pyinstaller
+```
+
+Empacotar:
+
+```powershell
+# Agenda
+pyinstaller --onefile --windowed --name AgendaContatos apps\agenda_contatos.py
+
+# Calculadora console
+pyinstaller --onefile --name CalculadoraConsole apps\calculadora_def.py
+
+# Calculadora GUI
+pyinstaller --onefile --windowed --name CalculadoraGUI apps\calculadora_gui.py
+```
+
+---
+
+# 📝 Observações importantes
+
+* **--windowed** deve ser usado em apps Tkinter (Agenda e GUI).
+* **Não** usar `--windowed` na versão console (`calculadora_def.py`), senão não abre terminal.
+* **Ícone:** pode adicionar `--icon=icone.ico` no Windows ou `.png` no Linux.
+* **Testes cruzados:** no Linux, só gera executável para Linux; no Windows, só para Windows. Para multiplataforma, precisa compilar em cada SO ou usar CI (Wine/Docker não resolve bem para Tkinter).
+
+---
+
+Quer que eu prepare um **.spec otimizado** para o PyInstaller (com ícone, nome da empresa, pasta de dados do usuário etc.) para empacotar de forma mais “profissional” as três versões?
+
